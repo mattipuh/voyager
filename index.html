@@ -37,6 +37,22 @@ button.on{background:#263156;border-color:#6d7fc0}
 .src{font-size:10.5px;color:var(--mute);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .src a{color:#9fb6ff}
 #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#ffb3b3;padding:30px;text-align:center}
+#gbtn{margin-top:8px}
+#gal{position:fixed;inset:0;z-index:20;background:rgba(4,6,12,.94);display:none;flex-direction:column;padding:14px 16px;overflow:auto}
+#gal.open{display:flex}
+#gal header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#gal h2{margin:0 12px 0 0;font-size:15px}
+#gal .sp{flex:1}
+#gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+#gg figure{margin:0;background:#0c1220;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
+#gg img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#000}
+#gg figcaption{padding:5px 8px 7px;font-size:11px;color:var(--mute)}
+#gg figcaption b{color:var(--txt);font-weight:600;display:block}
+#lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px}
+#lb.open{display:flex}
+#lb img{max-width:96vw;max-height:74vh;object-fit:contain}
+#lb div{max-width:760px;text-align:center;color:#c4cce0}
+#lb a{color:#9fb6ff}
 @media (max-width:760px){#layers{display:none}#top{width:calc(100% - 24px);max-height:42%}}
 </style>
 </head>
@@ -64,7 +80,8 @@ button.on{background:#263156;border-color:#6d7fc0}
     <ul id="news" style="margin:0;padding-left:16px"></ul>
     <div class="sub" id="stamp" style="margin:6px 0 0"></div>
   </div>
-  <div class="src">Sources: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> vectors for Voyager, refreshed daily; news from <a href="https://www.nasa.gov/missions/voyager-program/" target="_blank" rel="noopener">NASA's Voyager pages</a>. Planets computed live with Astronomy Engine (checked against Horizons to within 0.003 AU). Heliosphere crossings from Voyager team results (Nature Astronomy 2019). Heliosphere surface is an illustrative shape, not a measured one.</div>
+  <button id="gbtn">Photos from the Voyagers</button>
+  <div class="src">Sources: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> vectors for Voyager, refreshed daily; news from <a href="https://www.nasa.gov/missions/voyager-program/" target="_blank" rel="noopener">NASA's Voyager pages</a>. Planets computed live with Astronomy Engine (checked against Horizons to within 0.003 AU). Heliosphere crossings from Voyager team results (Nature Astronomy 2019). Heliosphere surface is an illustrative shape, not a measured one. Photos: NASA/JPL-Caltech via the <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a>.</div>
 </div>
 
 <div id="layers" class="panel">
@@ -102,6 +119,9 @@ button.on{background:#263156;border-color:#6d7fc0}
   <input type="range" id="slider" min="0" max="1000" step="1">
   <button id="now">Today</button>
 </div>
+<div id="gal"><header><h2>Photos from the Voyagers</h2><span id="gf"></span><span class="sp"></span><button id="gx">Close</button></header><div id="gg"></div>
+<div class="src">Images: NASA/JPL-Caltech, from the NASA Image and Video Library (hosted by NASA). Click a photo for a larger view and its NASA page.</div></div>
+<div id="lb"><img alt=""><div></div></div>
 <div id="err"></div>
 
 <script>/*
@@ -633,6 +653,22 @@ window.__ready=true;
 </script>
 <script>
 setTimeout(()=>{if(!window.__ready){const e=document.getElementById('err');e.style.display='flex';e.textContent='The 3D engine (three.js from cdn.jsdelivr.net) did not load. Check your connection and reload.';}},8000);
+</script>
+<script>
+(async()=>{const gal=document.getElementById('gal'),gg=document.getElementById('gg'),gf=document.getElementById('gf'),lb=document.getElementById('lb');
+let imgs=[];try{const r=await fetch('images.json');if(r.ok)imgs=await r.json();}catch(e){}
+const btn=document.getElementById('gbtn');if(!imgs.length){btn.style.display='none';return;}
+const craft={V1:'Voyager 1',V2:'Voyager 2'};let cur='All';
+function chips(){gf.textContent='';for(const b of ['All',...new Set(imgs.map(i=>i.body))]){const c=document.createElement('button');c.textContent=b;if(b===cur)c.className='on';c.onclick=()=>{cur=b;chips();grid();};gf.appendChild(c);}}
+function grid(){gg.textContent='';for(const i of imgs){if(cur!=='All'&&i.body!==cur)continue;const f=document.createElement('figure'),im=document.createElement('img'),c=document.createElement('figcaption'),t=document.createElement('b');
+ im.src=i.thumb;im.loading='lazy';im.alt=i.title;t.textContent=i.title;c.appendChild(t);c.appendChild(document.createTextNode(craft[i.craft]+' · '+i.date));f.appendChild(im);f.appendChild(c);f.onclick=()=>show(i);gg.appendChild(f);}}
+function show(i){lb.querySelector('img').src=i.full;lb.querySelector('img').alt=i.title;const d=lb.querySelector('div');d.textContent='';const b=document.createElement('b');b.textContent=i.title;d.appendChild(b);
+ d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(i.caption+' ('+craft[i.craft]+', '+i.date+') NASA/JPL-Caltech · '));
+ if(/^https:\/\/images\.nasa\.gov\//.test(i.page)){const a=document.createElement('a');a.href=i.page;a.target='_blank';a.rel='noopener';a.textContent='NASA page';d.appendChild(a);}lb.classList.add('open');}
+btn.onclick=()=>{chips();grid();gal.classList.add('open');};document.getElementById('gx').onclick=()=>gal.classList.remove('open');
+lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('open');};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('open'))lb.classList.remove('open');else gal.classList.remove('open');}});
+})();
 </script>
 </body>
 </html>
