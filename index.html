@@ -62,7 +62,7 @@ button.on{background:#263156;border-color:#6d7fc0}
 
 <div id="top" class="panel">
   <h1>Voyager 1 and 2 in 3D</h1>
-  <div class="sub">Heliocentric, ecliptic J2000. Positions from NASA JPL Horizons. Drag to rotate, scroll to zoom, right-drag to pan.</div>
+  <div class="sub">Heliocentric, ecliptic J2000. Positions from NASA JPL Horizons. Drag to rotate, scroll to zoom, right-drag to pan. Click any object or label for details.</div>
   <div class="probe">
     <h2><span class="dot" style="background:var(--v1)"></span>Voyager 1</h2>
     <div class="kv" id="v1kv"></div>
@@ -538,7 +538,23 @@ const EVENTS=[
  ev('V2','2007-08-30','Voyager 2 crosses the termination shock','At about 84 AU, roughly 10 AU closer than Voyager 1 did in the north: evidence the heliosphere is asymmetric.'),
  ev('V2','2018-11-05','Voyager 2 enters interstellar space','Crossed the heliopause on 5 November 2018 at about 119 AU.'),
 ];
+const FACTS={
+ Mercury:['4,879 km across','none','88 days','176 Earth days (sunrise to sunrise)','−180 to 430 °C','Not visited by a Voyager. Mariner 10 and MESSENGER flew there.'],
+ Venus:['12,104 km across','none','224.7 days','243 Earth days, spinning backwards','about 465 °C at the surface','Not visited by a Voyager. Magellan mapped it with radar.'],
+ Earth:['12,742 km across','1 (the Moon)','365.25 days','23 h 56 min','about 15 °C on average','Home of the Voyager launches in 1977. On 14 February 1990 Voyager 1 turned its camera back from about 6 billion km and took the Pale Blue Dot.'],
+ Mars:['6,779 km across','2 (Phobos, Deimos)','687 days','24 h 37 min','about −63 °C on average','Not visited by a Voyager. Mars is far from the Voyagers\' paths.'],
+ Jupiter:['139,820 km across','more than 90 known','11.9 years','9 h 56 min','about −110 °C at the cloud tops','Voyager 1 passed on 5 March 1979 and Voyager 2 on 9 July 1979. They found Io\'s active volcanoes and Jupiter\'s faint ring.'],
+ Saturn:['116,460 km across','more than 140 known','29.4 years','10 h 33 min','about −140 °C at the cloud tops','Voyager 1 passed on 12 November 1980 and Voyager 2 on 25 August 1981. They revealed the ring structure and Titan\'s thick atmosphere.'],
+ Uranus:['50,724 km across','28 known','84 years','17 h 14 min, tipped on its side (98°)','about −195 °C','Only visited by Voyager 2, on 24 January 1986. It found 10 new moons and 2 new rings.'],
+ Neptune:['49,244 km across','16 known','165 years','16 h 6 min','about −200 °C','Only visited by Voyager 2, on 25 August 1989. It found the Great Dark Spot, Triton\'s geysers and Neptune\'s ring arcs.'],
+ Pluto:['2,377 km across (dwarf planet)','5 known','248 years','6.4 Earth days','about −230 °C','Not visited by a Voyager. New Horizons flew by in 2015.'],
+};
+const GALBODY={Earth:'Family Portrait',Jupiter:'Jupiter',Saturn:'Saturn',Uranus:'Uranus',Neptune:'Neptune'};
+function photosBtn(b){return b?`<br><br><button onclick="openGallery('${b}')">See Voyager photos</button>`:'';}
 const INFO={
+ Sun:()=>['Sun','A G-type star about 4.6 billion years old, 1.39 million km across and holding 99.86% of the solar system\'s mass. Its light takes 8 min 20 s to reach Earth and about 22 hours to reach Voyager 1. The Sun\'s wind blows the bubble called the heliosphere, whose edge the Voyagers crossed.'],
+ dirV1:()=>['Voyager 1 direction of travel','Voyager 1 is heading toward the constellation Ophiuchus. It will pass within about 1.6 light-years of the star Gliese 445 in roughly 40,000 years, but it is not aimed at any star.'],
+ dirV2:()=>['Voyager 2 direction of travel','Voyager 2 is heading south of the ecliptic toward the constellation Pavo. It will pass roughly 1.7 light-years from the star Ross 248 in about 40,000 years.'],
  V1:()=>probeInfo('V1','Voyager 1','Launched 5 September 1977. Now in interstellar space, heading north of the ecliptic toward the constellation Ophiuchus (direction of travel RA 17.5 h, Dec +12°). It is the most distant human-made object.'),
  V2:()=>probeInfo('V2','Voyager 2','Launched 20 August 1977. The only probe to fly past all four giant planets. Now in interstellar space, heading south of the ecliptic toward Pavo (direction of travel RA 21.1 h, Dec −68°).'),
  hp:()=>['Heliopause','Where the solar wind meets the interstellar medium: the edge of the heliosphere. Voyager 1 crossed it at 121.6 AU (2012) and Voyager 2 at about 119 AU (2018). The surface drawn here is an illustrative shape fitted to those distances. Its true shape, and how long the tail is, are still debated.'],
@@ -546,15 +562,23 @@ const INFO={
  ism:()=>['Interstellar wind','The local interstellar gas flows past the Sun at roughly 25 km/s, arriving from ecliptic longitude about 256°, latitude about +5° (IBEX measurements). Both Voyagers left on the upwind side, toward the nose of the heliosphere.'],
  kuiper:()=>['Kuiper belt','Icy bodies from roughly 30 to 50 AU, including Pluto. The particles here only show the region; they are not real objects.'],
 };
-function probeInfo(k,name,txt){const s=state(k,cur);return [name,`${txt}<br><br>On ${fmtDate(cur)}: ${s.r.toFixed(2)} AU from the Sun, ${s.re.toFixed(2)} AU from Earth, light time ${fmtLT(s.re)}.`];}
+function probeInfo(k,name,txt){const s=state(k,cur);return [name,`${txt}<br><br>On ${fmtDate(cur)}: ${s.r.toFixed(2)} AU from the Sun, ${s.re.toFixed(2)} AU from Earth, light time ${fmtLT(s.re)}.`+photosBtn('All')];}
 const iEl=document.getElementById('info');
-function showInfo(key){let t,b;if(typeof key==='object'){t=key.title;b=key.body+'<br><br><span style="color:var(--mute)">'+fmtDate(key.t)+'</span>';}
- else if(INFO[key]){[t,b]=INFO[key]();}else{const p=PL.find(x=>x.n===key);if(!p)return;const v=helio(key,cur);t=key;b=`${Math.hypot(...v).toFixed(2)} AU from the Sun on ${fmtDate(cur)}. Orbital period ${(p.per/365.25).toFixed(p.per<1000?2:1)} years.`;}
+function showInfo(key){let t,b;if(typeof key==='object'){t=key.title;b=key.body+(key.t?'<br><br><span style="color:var(--mute)">'+fmtDate(key.t)+'</span>':'');}
+ else if(INFO[key]){[t,b]=INFO[key]();}else{const p=PL.find(x=>x.n===key);if(!p)return;const v=helio(key,cur);t=key;const F=FACTS[key],au=Math.hypot(...v);b=`${au.toFixed(2)} AU from the Sun on ${fmtDate(cur)}. Orbital period ${(p.per/365.25).toFixed(p.per<1000?2:1)} years.`;
+  if(F)b+=`<br><br><span style="color:var(--mute)">Size</span> ${F[0]}<br><span style="color:var(--mute)">Moons</span> ${F[1]}<br><span style="color:var(--mute)">Year</span> ${F[2]}<br><span style="color:var(--mute)">Day</span> ${F[3]}<br><span style="color:var(--mute)">Temperature</span> ${F[4]}<br><br>${F[5]}`+photosBtn(GALBODY[key]);}
  document.getElementById('iT').textContent=t;document.getElementById('iB').innerHTML='<p>'+b+'</p>';iEl.style.display='block';}
 canvas.addEventListener('pointerdown',()=>iEl.style.display='none');
+// click an object in space (not only its label): nearest of Sun, planets, probes within 18 px
+{let down=null;canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;down=null;
+  const r=canvas.getBoundingClientRect(),cands=[['Sun',new THREE.Vector3(),true],...PL.map(p=>[p.n,planetObjs[p.n].position,planetObjs[p.n].visible&&planetObjs[p.n].parent.visible]),...['V1','V2'].map(k=>[k,probeObjs[k].position,probeObjs[k].visible&&probeObjs[k].parent.visible])];
+  let best=null,bd=18;for(const [k,pos,vis] of cands){if(!vis)continue;const v=pos.clone().project(camera);if(v.z>1)continue;
+   const d=Math.hypot((v.x+1)/2*r.width+r.left-e.clientX,(1-v.y)/2*r.height+r.top-e.clientY);if(d<bd){bd=d;best=k;}}
+  if(best)showInfo(best);});}
 
 // labels setup
-addLabel('Sun',()=>new THREE.Vector3(),'#ffe08a');
+addLabel('Sun',()=>new THREE.Vector3(),'#ffe08a','','Sun');
 for(const p of PL)addLabel(p.n,()=>planetObjs[p.n].position,'#'+p.c.toString(16).padStart(6,'0'),'',p.n);
 addLabel('Voyager 1',()=>probeObjs.V1.position,'#ffb347','','V1');
 addLabel('Voyager 2',()=>probeObjs.V2.position,'#5fd3ff','','V2');
@@ -562,10 +586,10 @@ addLabel('Heliopause (nose)',()=>S(sph(255.6,5.1).map(x=>x*120)),'#a99bff','', '
 addLabel('Termination shock',()=>S(sph(200,-35).map(x=>x*95)),'#6fe0b8','', 'ts').layer='ts';
 addLabel('Interstellar wind',()=>S(sph(255.6,5.1).map(x=>x*265)),'#c6a0ff','', 'ism').layer='ism';
 addLabel('Kuiper belt',()=>S([0,-42,0]),'#a9a3c4','', 'kuiper').layer='kuiper';
-for(const r of [1,10,50,100,150,200]){const L=addLabel(r+' AU',()=>S([r*Math.cos(2.6),r*Math.sin(2.6),0]),'#6c7799','small');L.layer='rings';}
+for(const r of [1,10,50,100,150,200]){const L=addLabel(r+' AU',()=>S([r*Math.cos(2.6),r*Math.sin(2.6),0]),'#6c7799','small',{title:r+' AU ring',body:'A distance ring '+r+' AU from the Sun in the ecliptic plane. 1 AU is the Earth–Sun distance, 149.6 million km. Light from the Sun takes '+(r*499>=7200?(r*499/3600).toFixed(1)+' hours':(r*499/60).toFixed(0)+' minutes')+' to get here.'});L.layer='rings';}
 for(const e of EVENTS){const L=addLabel(e.title.replace(/^Voyager [12] /,'').replace('crosses the ','').replace('enters ','→ '),()=>S(interp(e.k,e.t)),e.k==='V1'?'#ffd9a0':'#b7ecff','small',e);L.layer='events';}
-addLabel('→ Ophiuchus',()=>{const p=interp('V1',TNOW),q=interp('V1',T1);const d=q.map((x,i)=>x-p[i]);const n=Math.hypot(...d);return S(p.map((x,i)=>x+d[i]/n*400));},'#ffb347','small').layer='dirs';
-addLabel('→ Pavo',()=>{const p=interp('V2',TNOW),q=interp('V2',T1);const d=q.map((x,i)=>x-p[i]);const n=Math.hypot(...d);return S(p.map((x,i)=>x+d[i]/n*400));},'#5fd3ff','small').layer='dirs';
+addLabel('→ Ophiuchus',()=>{const p=interp('V1',TNOW),q=interp('V1',T1);const d=q.map((x,i)=>x-p[i]);const n=Math.hypot(...d);return S(p.map((x,i)=>x+d[i]/n*400));},'#ffb347','small','dirV1').layer='dirs';
+addLabel('→ Pavo',()=>{const p=interp('V2',TNOW),q=interp('V2',T1);const d=q.map((x,i)=>x-p[i]);const n=Math.hypot(...d);return S(p.map((x,i)=>x+d[i]/n*400));},'#5fd3ff','small','dirV2').layer='dirs';
 
 // ---------- layers ----------
 const layerOn={};document.querySelectorAll('[data-l]').forEach(cb=>{layerOn[cb.dataset.l]=cb.checked;cb.onchange=()=>{layerOn[cb.dataset.l]=cb.checked;applyLayers();};});
@@ -665,7 +689,7 @@ function grid(){gg.textContent='';for(const i of imgs){if(cur!=='All'&&i.body!==
 function show(i){lb.querySelector('img').src=i.full;lb.querySelector('img').alt=i.title;const d=lb.querySelector('div');d.textContent='';const b=document.createElement('b');b.textContent=i.title;d.appendChild(b);
  d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(i.caption+' ('+craft[i.craft]+', '+i.date+') NASA/JPL-Caltech · '));
  if(/^https:\/\/images\.nasa\.gov\//.test(i.page)){const a=document.createElement('a');a.href=i.page;a.target='_blank';a.rel='noopener';a.textContent='NASA page';d.appendChild(a);}lb.classList.add('open');}
-btn.onclick=()=>{chips();grid();gal.classList.add('open');};document.getElementById('gx').onclick=()=>gal.classList.remove('open');
+window.openGallery=b=>{cur=b;chips();grid();gal.classList.add('open');};btn.onclick=()=>openGallery('All');document.getElementById('gx').onclick=()=>gal.classList.remove('open');
 lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('open');};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('open'))lb.classList.remove('open');else gal.classList.remove('open');}});
 })();
