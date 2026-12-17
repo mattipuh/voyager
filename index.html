@@ -37,7 +37,19 @@ button.on{background:#263156;border-color:#6d7fc0}
 .src{font-size:10.5px;color:var(--mute);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .src a{color:#9fb6ff}
 #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#ffb3b3;padding:30px;text-align:center}
-#gbtn{margin-top:8px}
+#gbtn{margin-top:0}
+#tl{position:fixed;inset:0;z-index:20;background:rgba(4,6,12,.94);display:none;flex-direction:column;padding:14px 16px;overflow:auto}
+#tl.open{display:flex}
+#tl header{display:flex;align-items:center;margin-bottom:10px}
+#tl h2{margin:0;font-size:15px;flex:1}
+#tlc{max-width:760px;width:100%;margin:0 auto}
+#tlc .row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 6px;border-top:1px solid var(--line);cursor:pointer}
+#tlc .row:hover{background:#0c1220}
+#tlc .d{color:var(--mute);font-variant-numeric:tabular-nums}
+#tlc .t{font-weight:600}
+#tlc .b{color:#c4cce0;margin-top:2px}
+#tlc .dot{margin-right:6px}
+#nall{margin-top:6px}
 #gal{position:fixed;inset:0;z-index:20;background:rgba(4,6,12,.94);display:none;flex-direction:column;padding:14px 16px;overflow:auto}
 #gal.open{display:flex}
 #gal header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -80,7 +92,7 @@ button.on{background:#263156;border-color:#6d7fc0}
     <ul id="news" style="margin:0;padding-left:16px"></ul>
     <div class="sub" id="stamp" style="margin:6px 0 0"></div>
   </div>
-  <button id="gbtn">Photos from the Voyagers</button>
+  <div class="btns"><button id="tbtn">Mission timeline</button><button id="gbtn" style="margin:0">Photos from the Voyagers</button></div>
   <div class="src">Sources: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> vectors for Voyager, refreshed daily; news from <a href="https://www.nasa.gov/missions/voyager-program/" target="_blank" rel="noopener">NASA's Voyager pages</a>. Planets computed live with Astronomy Engine (checked against Horizons to within 0.003 AU). Heliosphere crossings from Voyager team results (Nature Astronomy 2019). Heliosphere surface is an illustrative shape, not a measured one. Photos: NASA/JPL-Caltech via the <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a>.</div>
 </div>
 
@@ -119,6 +131,7 @@ button.on{background:#263156;border-color:#6d7fc0}
   <input type="range" id="slider" min="0" max="1000" step="1">
   <button id="now">Today</button>
 </div>
+<div id="tl"><header><h2>Mission timeline</h2><button id="tx">Close</button></header><div id="tlc"></div><div class="src" style="max-width:760px;margin:10px auto 0">Click an event to jump the map to that date and fly to the spacecraft. Dates from NASA/JPL mission records.</div></div>
 <div id="gal"><header><h2>Photos from the Voyagers</h2><span id="gf"></span><span class="sp"></span><button id="gx">Close</button></header><div id="gg"></div>
 <div class="src">Images: NASA/JPL-Caltech, from the NASA Image and Video Library (hosted by NASA). Click a photo for a larger view and its NASA page.</div></div>
 <div id="lb"><img alt=""><div></div></div>
@@ -667,12 +680,30 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1
  if(probeObjs.V2&&!probeObjs.V2.visible)labels.filter(l=>l.el.textContent==='Voyager 2').forEach(l=>l.el.style.display='none');}
 requestAnimationFrame(loop);
 // news and data stamp (feed text is set as text, never as HTML)
-{const ul=document.getElementById('news'),items=(DATA&&Array.isArray(DATA.news))?DATA.news.slice(0,5):[];
+{const ul=document.getElementById('news'),allNews=(DATA&&Array.isArray(DATA.news))?DATA.news:[],items=allNews.slice(0,5);
  if(!items.length){const li=document.createElement('li');li.textContent='No news loaded yet.';li.style.color='var(--mute)';ul.appendChild(li);}
  for(const n of items){if(typeof n.link!=='string'||!n.link.startsWith('https://'))continue;const li=document.createElement('li');const a=document.createElement('a');
   a.href=n.link;a.target='_blank';a.rel='noopener';a.textContent=String(n.title||'');a.style.color='#9fb6ff';li.appendChild(a);
   if(n.date){const s=document.createElement('span');s.textContent=' · '+n.date;s.style.color='var(--mute)';li.appendChild(s);}ul.appendChild(li);}
+ if(allNews.length>5){const b=document.createElement('button');b.id='nall';b.textContent='Show all '+allNews.length+' news items';let open=false;
+  b.onclick=()=>{open=!open;ul.textContent='';for(const n of open?allNews:items){if(typeof n.link!=='string'||!n.link.startsWith('https://'))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=n.link;a.target='_blank';a.rel='noopener';a.textContent=String(n.title||'');a.style.color='#9fb6ff';li.appendChild(a);if(n.date){const sp=document.createElement('span');sp.textContent=' · '+n.date;sp.style.color='var(--mute)';li.appendChild(sp);}ul.appendChild(li);}
+   b.textContent=open?'Show latest 5':'Show all '+allNews.length+' news items';};ul.parentNode.insertBefore(b,document.getElementById('stamp'));}
  document.getElementById('stamp').textContent=DATA?('Positions and news updated '+String(DATA.updated||'').replace('T',' ').replace('Z','')+' UTC'):'Using built-in data from 2026-12-17 (live data file not loaded).';}
+{const X=(k,d,title,body)=>ev(k,d,title,body);
+ const TL=[...EVENTS,
+  X('V2','1977-08-20','Voyager 2 launches','Launched first, on 20 August 1977, from Cape Canaveral on a Titan/Centaur rocket. It was named Voyager 2 because the faster Voyager 1 would overtake it.'),
+  X('V1','1977-09-05','Voyager 1 launches','Launched 5 September 1977, on a faster path to Jupiter and Saturn than Voyager 2.'),
+  X('V1','1990-02-14','Pale Blue Dot','From about 6 billion km, Voyager 1 turned its camera back and took the first portrait of the solar system, including the Pale Blue Dot. Its cameras were then switched off.'),
+  X('V1','1998-02-17','Voyager 1 becomes the most distant spacecraft','At about 69 AU it passed Pioneer 10 and became the most distant human-made object, a record it still holds.'),
+  X('V2','2023-07-21','Voyager 2 contact interrupted','A command sent in error tilted the antenna about 2° away from Earth. Contact was restored in early August 2023 with a stronger "interstellar shout" signal and then a realignment command.'),
+  X('V1','2024-04-20','Voyager 1 returns readable data again','A flight data subsystem fault from November 2023 had garbled its science data. Engineers fixed it remotely, 15 billion miles away.')
+ ].sort((a,b)=>a.t-b.t);
+ const tl=document.getElementById('tl'),box=document.getElementById('tlc');
+ for(const e of TL){const r=document.createElement('div');r.className='row';const d=document.createElement('div');d.className='d';d.textContent=new Date(e.t).toISOString().slice(0,10);
+  const m=document.createElement('div'),t=document.createElement('div'),dot=document.createElement('span'),b=document.createElement('div');t.className='t';dot.className='dot';dot.style.background=e.k==='V1'?'var(--v1)':'var(--v2)';t.appendChild(dot);t.appendChild(document.createTextNode(e.title));b.className='b';b.textContent=e.body;m.appendChild(t);m.appendChild(b);r.appendChild(d);r.appendChild(m);
+  r.onclick=()=>{tl.classList.remove('open');playing=false;playBtn.textContent='▶ Play';cur=Math.min(Math.max(e.t,T0),T1);update();flyTo(e.k);};box.appendChild(r);}
+ document.getElementById('tbtn').onclick=()=>tl.classList.add('open');document.getElementById('tx').onclick=()=>tl.classList.remove('open');
+ addEventListener('keydown',ke=>{if(ke.key==='Escape')tl.classList.remove('open');});}
 window.__ready=true;
 </script>
 <script>

@@ -69,19 +69,38 @@ def probe(cmd, start, today):
     return traj, now
 
 
-def news():
-    root = ET.fromstring(get(NEWS_FEED, timeout=30))
+def news(pages=1):
     items = []
-    for it in root.iter("item"):
-        title, link, pub = ((it.findtext(t) or "").strip() for t in ("title", "link", "pubDate"))
-        if not title or not link.startswith("https://"):
-            continue
+    for page in range(1, pages + 1):
+        url = NEWS_FEED if page == 1 else f"{NEWS_FEED}?paged={page}"
         try:
-            date = parsedate_to_datetime(pub).date().isoformat()
-        except (TypeError, ValueError):
-            date = ""
-        items.append({"date": date, "title": title, "link": link})
-    return items[:6]
+            root = ET.fromstring(get(url, timeout=30))
+        except Exception:
+            if page == 1:
+                raise
+            break  # past the last page
+        found = 0
+        for it in root.iter("item"):
+            title, link, pub = ((it.findtext(t) or "").strip() for t in ("title", "link", "pubDate"))
+            if not title or not link.startswith("https://"):
+                continue
+            try:
+                date = parsedate_to_datetime(pub).date().isoformat()
+            except (TypeError, ValueError):
+                date = ""
+            items.append({"date": date, "title": title, "link": link})
+            found += 1
+        if not found:
+            break
+    return items
+
+
+def merge_news(old, fresh, cap=300):
+    """Keep every item ever seen (by link), newest first."""
+    by_link = {n["link"]: n for n in old if isinstance(n, dict) and n.get("link")}
+    for n in fresh:
+        by_link[n["link"]] = n
+    return sorted(by_link.values(), key=lambda n: n.get("date", ""), reverse=True)[:cap]
 
 
 def main(path):
@@ -103,7 +122,8 @@ def main(path):
         print(f"{key}: {len(traj)} points, {now['rg']:.2f} AU from Sun on {now['date']}")
 
     try:
-        out["news"] = news()
+        old_news = old.get("news", [])
+        out["news"] = merge_news(old_news, news(pages=1 if len(old_news) >= 30 else 8))
         print(f"news: {len(out['news'])} items")
     except Exception as exc:  # keep yesterday's news rather than failing the update
         out["news"] = old.get("news", [])
