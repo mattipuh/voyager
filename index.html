@@ -65,6 +65,22 @@ button.on{background:#263156;border-color:#6d7fc0}
 #lb img{max-width:96vw;max-height:74vh;object-fit:contain}
 #lb div{max-width:760px;text-align:center;color:#c4cce0}
 #lb a{color:#9fb6ff}
+#deep{position:fixed;inset:0;z-index:25;background:var(--bg);display:none}
+#deep.open{display:block}
+#deep canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#deep .dlabels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#deep .dl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font-size:11.5px;white-space:nowrap;text-shadow:0 0 4px #000,0 0 2px #000;user-select:none}
+#deep .dl.small{font-size:10.5px}
+#dtop{left:12px;top:12px;width:330px}
+#dtop .btns{margin-top:6px}
+#dinfo{right:12px;top:12px;width:340px;max-height:calc(100% - 100px);overflow:auto}
+#dinfo h3{margin:0 0 6px;font-size:14px}
+#dinfo p{margin:6px 0;color:#c4cce0}
+.drow{display:flex;justify-content:space-between;gap:10px;padding:1px 0}.drow span:first-child{color:var(--mute)}
+.dnote{color:var(--mute)!important;font-size:11.5px}
+#dbar{left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#dbar input{flex:1;min-width:180px;accent-color:var(--acc)}
+.dwhen{font-variant-numeric:tabular-nums;font-weight:600;min-width:210px}
 @media (max-width:760px){#layers{display:none}#top{width:calc(100% - 24px);max-height:42%}}
 </style>
 </head>
@@ -92,7 +108,7 @@ button.on{background:#263156;border-color:#6d7fc0}
     <ul id="news" style="margin:0;padding-left:16px"></ul>
     <div class="sub" id="stamp" style="margin:6px 0 0"></div>
   </div>
-  <div class="btns"><button id="tbtn">Mission timeline</button><button id="gbtn" style="margin:0">Photos from the Voyagers</button></div>
+  <div class="btns"><button id="tbtn">Mission timeline</button><button id="dbtn">Deep future</button><button id="gbtn" style="margin:0">Photos from the Voyagers</button></div>
   <div class="src">Sources: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> vectors for Voyager, refreshed daily; news from <a href="https://www.nasa.gov/missions/voyager-program/" target="_blank" rel="noopener">NASA's Voyager pages</a>. Planets computed live with Astronomy Engine (checked against Horizons to within 0.003 AU). Heliosphere crossings from Voyager team results (Nature Astronomy 2019). Heliosphere surface is an illustrative shape, not a measured one. Photos: NASA/JPL-Caltech via the <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a>.</div>
 </div>
 
@@ -132,6 +148,7 @@ button.on{background:#263156;border-color:#6d7fc0}
   <button id="now">Today</button>
 </div>
 <div id="tl"><header><h2>Mission timeline</h2><button id="tx">Close</button></header><div id="tlc"></div><div class="src" style="max-width:760px;margin:10px auto 0">Click an event to jump the map to that date and fly to the spacecraft. Dates from NASA/JPL mission records.</div></div>
+<div id="deep"></div>
 <div id="gal"><header><h2>Photos from the Voyagers</h2><span id="gf"></span><span class="sp"></span><button id="gx">Close</button></header><div id="gg"></div>
 <div class="src">Images: NASA/JPL-Caltech, from the NASA Image and Video Library (hosted by NASA). Click a photo for a larger view and its NASA page.</div></div>
 <div id="lb"><img alt=""><div></div></div>
@@ -736,6 +753,7 @@ requestAnimationFrame(loop);
   r.onclick=()=>{tl.classList.remove('open');playing=false;playBtn.textContent='▶ Play';cur=Math.min(Math.max(e.t,T0),T1);update();flyTo(e.k);showInfo(e);};box.appendChild(r);}
  document.getElementById('tbtn').onclick=()=>tl.classList.add('open');document.getElementById('tx').onclick=()=>tl.classList.remove('open');
  addEventListener('keydown',ke=>{if(ke.key==='Escape')tl.classList.remove('open');});}
+document.getElementById('dbtn').onclick=()=>import('./deep.js').then(m=>m.openDeep()).catch(()=>{alert('The Deep future view needs the page to be served over http(s).');});
 window.__ready=true;
 </script>
 <script>

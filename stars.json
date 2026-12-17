@@ -1,0 +1,398 @@
+[
+ {
+  "name": "Proxima Centauri",
+  "kind": "red dwarf",
+  "dist_ly": 4.25,
+  "p": [
+   -1.5486,
+   -2.5867,
+   -2.9905
+  ],
+  "v": [
+   -3.1768e-05,
+   9.6387e-05,
+   3.7011e-05
+  ],
+  "speed_kms": 32.4,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Alpha Centauri A/B",
+  "kind": "sun-like pair",
+  "dist_ly": 4.32,
+  "p": [
+   -1.615,
+   -2.7407,
+   -2.9243
+  ],
+  "v": [
+   -2.8306e-05,
+   9.8236e-05,
+   3.3476e-05
+  ],
+  "speed_kms": 32.3,
+  "src": "Hipparcos",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "Barnard's Star",
+  "kind": "red dwarf",
+  "dist_ly": 5.96,
+  "p": [
+   -0.0572,
+   -5.2559,
+   2.8157
+  ],
+  "v": [
+   -1.9398e-05,
+   0.000466454,
+   8.9973e-05
+  ],
+  "speed_kms": 142.5,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Wolf 359",
+  "kind": "red dwarf",
+  "dist_ly": 7.86,
+  "p": [
+   -7.499,
+   2.3404,
+   0.0292
+  ],
+  "v": [
+   -3.3811e-05,
+   0.000111875,
+   -0.000151072
+  ],
+  "speed_kms": 57.3,
+  "src": "Gaia DR3",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "Lalande 21185",
+  "kind": "red dwarf",
+  "dist_ly": 8.3,
+  "p": [
+   -6.5182,
+   3.4491,
+   3.8183
+  ],
+  "v": [
+   0.000119089,
+   -0.000133707,
+   -0.000293366
+  ],
+  "speed_kms": 103.0,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Sirius",
+  "kind": "bright A star + white dwarf",
+  "dist_ly": 8.6,
+  "p": [
+   -1.6125,
+   6.4278,
+   -5.4827
+  ],
+  "v": [
+   2.8638e-05,
+   -4.2247e-05,
+   -2.9172e-05
+  ],
+  "speed_kms": 17.6,
+  "src": "Hipparcos",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "Luyten 726-8 (UV Ceti)",
+  "kind": "pair of red dwarfs",
+  "dist_ly": 8.72,
+  "p": [
+   7.5361,
+   2.1213,
+   -3.8499
+  ],
+  "v": [
+   -1.989e-05,
+   0.000132591,
+   -4.3352e-05
+  ],
+  "speed_kms": 42.2,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Ross 154",
+  "kind": "red dwarf",
+  "dist_ly": 9.71,
+  "p": [
+   1.9154,
+   -9.5142,
+   -0.1506
+  ],
+  "v": [
+   2.1265e-05,
+   4.2285e-05,
+   -1.1099e-05
+  ],
+  "speed_kms": 14.6,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Ross 248",
+  "kind": "red dwarf",
+  "dist_ly": 10.31,
+  "p": [
+   7.369,
+   2.322,
+   6.8201
+  ],
+  "v": [
+   -0.000128661,
+   -7.9639e-05,
+   -0.000223438
+  ],
+  "speed_kms": 80.9,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Epsilon Eridani",
+  "kind": "orange dwarf, with a debris disk",
+  "dist_ly": 10.49,
+  "p": [
+   6.1929,
+   6.9191,
+   -4.8786
+  ],
+  "v": [
+   7.1924e-05,
+   9.141e-06,
+   -1.2636e-05
+  ],
+  "speed_kms": 22.1,
+  "src": "Hipparcos",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "Lacaille 9352",
+  "kind": "red dwarf",
+  "dist_ly": 10.72,
+  "p": [
+   8.4527,
+   -4.3594,
+   -4.9551
+  ],
+  "v": [
+   0.000143321,
+   0.000316195,
+   -9.3669e-05
+  ],
+  "speed_kms": 107.8,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Ross 128",
+  "kind": "red dwarf",
+  "dist_ly": 11.01,
+  "p": [
+   -10.9907,
+   0.6005,
+   -0.093
+  ],
+  "v": [
+   0.000100939,
+   -6.1266e-05,
+   -4.6145e-05
+  ],
+  "speed_kms": 38.0,
+  "src": "Gaia DR3",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "Procyon",
+  "kind": "bright F star + white dwarf",
+  "dist_ly": 11.46,
+  "p": [
+   -4.7926,
+   9.9198,
+   -3.1625
+  ],
+  "v": [
+   3.8297e-05,
+   -1.2392e-05,
+   -5.822e-05
+  ],
+  "speed_kms": 21.2,
+  "src": "Hipparcos",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "61 Cygni",
+  "kind": "pair of orange dwarfs",
+  "dist_ly": 11.4,
+  "p": [
+   6.4777,
+   -2.7504,
+   8.9734
+  ],
+  "v": [
+   -4.6419e-05,
+   0.000326458,
+   -0.000140244
+  ],
+  "speed_kms": 107.4,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Struve 2398",
+  "kind": "pair of red dwarfs",
+  "dist_ly": 11.49,
+  "p": [
+   1.0767,
+   -1.2926,
+   11.367
+  ],
+  "v": [
+   -8.8183e-05,
+   8.5811e-05,
+   1.3716e-05
+  ],
+  "speed_kms": 37.1,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Groombridge 34",
+  "kind": "pair of red dwarfs",
+  "dist_ly": 11.62,
+  "p": [
+   8.3275,
+   3.8285,
+   7.1413
+  ],
+  "v": [
+   -1.995e-06,
+   0.000166895,
+   -2.5456e-05
+  ],
+  "speed_kms": 50.6,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "DX Cancri",
+  "kind": "red dwarf",
+  "dist_ly": 11.68,
+  "p": [
+   -6.3407,
+   9.688,
+   1.5342
+  ],
+  "v": [
+   4.0569e-05,
+   3.4245e-05,
+   -4.8579e-05
+  ],
+  "speed_kms": 21.6,
+  "src": "Gaia DR3",
+  "rv_src": "not measured, assumed 0"
+ },
+ {
+  "name": "Epsilon Indi",
+  "kind": "orange dwarf, with brown dwarfs",
+  "dist_ly": 11.87,
+  "p": [
+   5.6766,
+   -6.8519,
+   -7.852
+  ],
+  "v": [
+   -6.0072e-05,
+   0.000283501,
+   -8.7021e-05
+  ],
+  "speed_kms": 90.7,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Tau Ceti",
+  "kind": "sun-like star",
+  "dist_ly": 11.91,
+  "p": [
+   10.2941,
+   3.3076,
+   -4.9982
+  ],
+  "v": [
+   7.643e-06,
+   -7.3114e-05,
+   0.000100113
+  ],
+  "speed_kms": 37.2,
+  "src": "Gaia DR3",
+  "rv_src": "literature, approximate"
+ },
+ {
+  "name": "GJ 1061",
+  "kind": "red dwarf",
+  "dist_ly": 11.98,
+  "p": [
+   5.0225,
+   3.0012,
+   -10.4586
+  ],
+  "v": [
+   -4.1901e-05,
+   7.167e-06,
+   -2.3767e-05
+  ],
+  "speed_kms": 14.6,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Luyten's Star",
+  "kind": "red dwarf",
+  "dist_ly": 12.35,
+  "p": [
+   -4.5778,
+   10.9178,
+   -3.5114
+  ],
+  "v": [
+   -6.0668e-05,
+   -3.0959e-05,
+   -0.000220726
+  ],
+  "speed_kms": 69.3,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ },
+ {
+  "name": "Gliese 445",
+  "kind": "red dwarf (Voyager 1's closest pass)",
+  "dist_ly": 17.14,
+  "p": [
+   -3.3551,
+   6.8489,
+   15.3462
+  ],
+  "v": [
+   0.000108612,
+   -0.000204418,
+   -0.000300356
+  ],
+  "speed_kms": 113.7,
+  "src": "Gaia DR3",
+  "rv_src": "Gaia DR3"
+ }
+]
