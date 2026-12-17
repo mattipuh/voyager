@@ -29,7 +29,7 @@ button.on{background:#263156;border-color:#6d7fc0}
 #layers{right:12px;top:12px;width:230px;max-height:calc(100% - 120px);overflow:auto}
 #layers label{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
 #layers h3{font-size:12px;margin:8px 0 4px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
-#info{right:12px;bottom:78px;width:300px;display:none}
+#info{right:12px;bottom:78px;width:360px;max-height:calc(100% - 160px);overflow:auto;display:none}
 #info h3{margin:0 0 4px;font-size:13px}
 #info p{margin:4px 0;color:#c4cce0}
 .lbl{position:fixed;pointer-events:auto;cursor:pointer;font-size:11.5px;white-space:nowrap;transform:translate(8px,-50%);text-shadow:0 0 4px #000,0 0 2px #000;user-select:none}
@@ -564,6 +564,30 @@ const FACTS={
 };
 const GALBODY={Earth:'Family Portrait',Jupiter:'Jupiter',Saturn:'Saturn',Uranus:'Uranus',Neptune:'Neptune'};
 function photosBtn(b){return b?`<br><br><button onclick="openGallery('${b}')">See Voyager photos</button>`:'';}
+const DETAILS={
+ 'Voyager 2 launches':{img:'Launch',facts:['Launched on a Titan IIIE-Centaur rocket from Cape Canaveral.','Chose a rare alignment of the outer planets that comes about once every 175 years, allowing a "Grand Tour".','Carries a Golden Record with sounds and images of Earth.']},
+ 'Voyager 1 launches':{img:'Launch',facts:['Launched 16 days after Voyager 2, on a faster, shorter path to Jupiter and Saturn.','Carries a copy of the Golden Record, a message to any who find it.']},
+ 'Voyager 1 at Jupiter':{img:'Jupiter',facts:['Closest approach about 349,000 km above the cloud tops.','Saw active volcanoes on Io, the first seen erupting beyond Earth (spotted by navigation engineer Linda Morabito on 9 March 1979).','Found a thin ring around Jupiter, lightning on the night side, and small new moons.','Its gravity assist added speed and bent its path toward Saturn.']},
+ 'Voyager 1 at Saturn':{img:'Saturn',facts:['Closest approach about 124,000 km above the cloud tops, one day after passing Titan.','Showed that Titan has a thick, opaque atmosphere, so its surface stayed hidden.','Imaged the rings in detail: braided F ring, dark "spokes", shepherd moons.','The Titan flyby sent it out of the ecliptic plane, ending its planetary tour.']},
+ 'Voyager 1 crosses the termination shock':{facts:['Crossed at about 94 AU from the Sun.','The solar wind slows abruptly here, becomes denser and hotter.','The shock moves in and out with the Sun\'s activity, so the distance differs between crossings.']},
+ 'Voyager 1 enters interstellar space':{facts:['Crossed the heliopause at 121.6 AU, about 17 light-hours from the Sun.','Its plasma instrument had failed, so scientists recognised the crossing from a jump in plasma density measured by plasma waves, announced in September 2013.','First human-made object in interstellar space.']},
+ 'Voyager 2 at Jupiter':{img:'Jupiter',facts:['Closest approach about 570,000 km above the cloud tops.','Took close views of Europa\'s cracked ice surface and Ganymede\'s terrain.','Found that most of Io\'s volcanoes seen by Voyager 1 four months earlier were still erupting.','Studied the Great Red Spot and the churning clouds around it.']},
+ 'Voyager 2 at Saturn':{img:'Saturn',facts:['Closest approach about 101,000 km above the cloud tops.','Its camera platform briefly jammed after the flyby, and engineers fixed it from Earth.','Measured the temperature, density and winds of Saturn\'s atmosphere and the structure of the rings.']},
+ 'Voyager 2 at Uranus':{img:'Uranus',facts:['Closest approach about 81,500 km above the cloud tops.','Discovered 10 new moons and 2 new rings.','Found that the magnetic field is tilted about 59° from the rotation axis.','Still the only spacecraft that has visited Uranus.']},
+ 'Voyager 2 at Neptune':{img:'Neptune',facts:['Passed about 4,950 km above the north pole, the closest of any Voyager planetary encounter.','Found the Great Dark Spot and winds over 2,000 km/h.','Discovered 5 new moons and showed that the rings are made of arcs.','Flew past Triton, about −235 °C, and saw nitrogen geysers.','The last planet visited by any Voyager.']},
+ 'Voyager 2 crosses the termination shock':{facts:['Crossed at about 84 AU, 10 AU sooner than Voyager 1.','Showed the heliosphere is not round: it is dented toward the south.','Crossed several times, because the shock moved back and forth past the probe.']},
+ 'Voyager 2 enters interstellar space':{facts:['Crossed the heliopause at about 119 AU on 5 November 2018.','Its plasma instrument still worked, so it was the first to measure the plasma directly as it left.','Showed a boundary layer of heliosphere particles leaking outward ahead of the edge.']},
+ 'Pale Blue Dot':{img:'Family Portrait',facts:['Taken from about 6 billion km away, at the suggestion of Carl Sagan.','60 frames made the first portrait of the solar system, with 6 planets visible.','Earth is less than one pixel wide, a point of light inside a scattered sunbeam.','The camera was switched off soon after, to save power.']},
+ 'Voyager 1 becomes the most distant spacecraft':{facts:['It overtook Pioneer 10 at about 69 AU on 17 February 1998.','It has held the record ever since, and the lead keeps growing by about 3.6 AU a year.']},
+ 'Voyager 2 contact interrupted':{facts:['A command sent in error pointed the antenna about 2° away from Earth.','Contact was lost for about two weeks.','The Deep Space Network broadcast a high-power "interstellar shout", and on 4 August a realignment command restored the link.']},
+ 'Voyager 1 returns readable data again':{facts:['From November 2023 the flight data subsystem sent back unreadable data.','Engineers traced the fault to a faulty memory chip.','They moved the code to other memory locations by remote command, with a round trip of nearly two days.']},
+};
+function eventHtml(e){const d=DETAILS[e.title]||{};let h=e.body;
+ if(d.facts)h+='<ul style="margin:8px 0 0;padding-left:16px">'+d.facts.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+ try{const t=Math.min(Math.max(e.t,T0),T1),s=state(e.k,t);if(s.re>0.05)h+=`<div style="margin-top:8px;color:var(--mute)">${e.k==='V1'?'Voyager 1':'Voyager 2'} on ${fmtDate(e.t)}: ${s.r.toFixed(2)} AU from the Sun, ${s.re.toFixed(2)} AU from Earth, radio signal ${fmtLT(s.re)} one way, ${s.v.toFixed(1)} km/s.</div>`;}catch(x){}
+ if(d.img&&window.galleryFor){const im=window.galleryFor(d.img).slice(0,3);if(im.length)h+='<div style="display:flex;gap:6px;margin-top:8px">'+im.map(i=>`<img src="${i.thumb}" alt="" onclick="openGallery('${d.img}')" style="width:31%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:pointer">`).join('')+'</div>'+photosBtn(d.img);}
+ else if(d.img)h+=photosBtn(d.img);
+ return h;}
 const INFO={
  Sun:()=>['Sun','A G-type star about 4.6 billion years old, 1.39 million km across and holding 99.86% of the solar system\'s mass. Its light takes 8 min 20 s to reach Earth and about 22 hours to reach Voyager 1. The Sun\'s wind blows the bubble called the heliosphere, whose edge the Voyagers crossed.'],
  dirV1:()=>['Voyager 1 direction of travel','Voyager 1 is heading toward the constellation Ophiuchus. It will pass within about 1.6 light-years of the star Gliese 445 in roughly 40,000 years, but it is not aimed at any star.'],
@@ -577,7 +601,7 @@ const INFO={
 };
 function probeInfo(k,name,txt){const s=state(k,cur);return [name,`${txt}<br><br>On ${fmtDate(cur)}: ${s.r.toFixed(2)} AU from the Sun, ${s.re.toFixed(2)} AU from Earth, light time ${fmtLT(s.re)}.`+photosBtn('All')];}
 const iEl=document.getElementById('info');
-function showInfo(key){let t,b;if(typeof key==='object'){t=key.title;b=key.body+(key.t?'<br><br><span style="color:var(--mute)">'+fmtDate(key.t)+'</span>':'');}
+function showInfo(key){let t,b;if(typeof key==='object'){t=key.title;b=key.k?eventHtml(key):key.body;}
  else if(INFO[key]){[t,b]=INFO[key]();}else{const p=PL.find(x=>x.n===key);if(!p)return;const v=helio(key,cur);t=key;const F=FACTS[key],au=Math.hypot(...v);b=`${au.toFixed(2)} AU from the Sun on ${fmtDate(cur)}. Orbital period ${(p.per/365.25).toFixed(p.per<1000?2:1)} years.`;
   if(F)b+=`<br><br><span style="color:var(--mute)">Size</span> ${F[0]}<br><span style="color:var(--mute)">Moons</span> ${F[1]}<br><span style="color:var(--mute)">Year</span> ${F[2]}<br><span style="color:var(--mute)">Day</span> ${F[3]}<br><span style="color:var(--mute)">Temperature</span> ${F[4]}<br><br>${F[5]}`+photosBtn(GALBODY[key]);}
  document.getElementById('iT').textContent=t;document.getElementById('iB').innerHTML='<p>'+b+'</p>';iEl.style.display='block';}
@@ -720,7 +744,7 @@ function grid(){gg.textContent='';for(const i of imgs){if(cur!=='All'&&i.body!==
 function show(i){lb.querySelector('img').src=i.full;lb.querySelector('img').alt=i.title;const d=lb.querySelector('div');d.textContent='';const b=document.createElement('b');b.textContent=i.title;d.appendChild(b);
  d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(i.caption+' ('+craft[i.craft]+', '+i.date+') NASA/JPL-Caltech · '));
  if(/^https:\/\/images\.nasa\.gov\//.test(i.page)){const a=document.createElement('a');a.href=i.page;a.target='_blank';a.rel='noopener';a.textContent='NASA page';d.appendChild(a);}lb.classList.add('open');}
-window.openGallery=b=>{cur=b;chips();grid();gal.classList.add('open');};btn.onclick=()=>openGallery('All');document.getElementById('gx').onclick=()=>gal.classList.remove('open');
+window.galleryFor=b=>imgs.filter(i=>i.body===b);window.openGallery=b=>{cur=b;chips();grid();gal.classList.add('open');};btn.onclick=()=>openGallery('All');document.getElementById('gx').onclick=()=>gal.classList.remove('open');
 lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('open');};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('open'))lb.classList.remove('open');else gal.classList.remove('open');}});
 })();
