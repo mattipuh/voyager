@@ -701,7 +701,7 @@ requestAnimationFrame(loop);
  const tl=document.getElementById('tl'),box=document.getElementById('tlc');
  for(const e of TL){const r=document.createElement('div');r.className='row';const d=document.createElement('div');d.className='d';d.textContent=new Date(e.t).toISOString().slice(0,10);
   const m=document.createElement('div'),t=document.createElement('div'),dot=document.createElement('span'),b=document.createElement('div');t.className='t';dot.className='dot';dot.style.background=e.k==='V1'?'var(--v1)':'var(--v2)';t.appendChild(dot);t.appendChild(document.createTextNode(e.title));b.className='b';b.textContent=e.body;m.appendChild(t);m.appendChild(b);r.appendChild(d);r.appendChild(m);
-  r.onclick=()=>{tl.classList.remove('open');playing=false;playBtn.textContent='▶ Play';cur=Math.min(Math.max(e.t,T0),T1);update();flyTo(e.k);};box.appendChild(r);}
+  r.onclick=()=>{tl.classList.remove('open');playing=false;playBtn.textContent='▶ Play';cur=Math.min(Math.max(e.t,T0),T1);update();flyTo(e.k);showInfo(e);};box.appendChild(r);}
  document.getElementById('tbtn').onclick=()=>tl.classList.add('open');document.getElementById('tx').onclick=()=>tl.classList.remove('open');
  addEventListener('keydown',ke=>{if(ke.key==='Escape')tl.classList.remove('open');});}
 window.__ready=true;
