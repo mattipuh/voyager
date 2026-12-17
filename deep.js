@@ -112,6 +112,9 @@ function init(stars, data) {
     scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0x6c7799, transparent: true, opacity: .22})));
     const ang = 2.6; addLabel(r + ' ly', () => new THREE.Vector3(r * Math.cos(ang), r * Math.sin(ang), 0), '#6c7799', {title: r + ' light-years', body: 'A ring ' + r + ' light-years from the Sun in the ecliptic plane. 1 light-year is 63,241 AU, the distance light travels in a year. Voyager 1 covers about 3.6 AU per year, so it needs roughly 17,700 years for one light-year.'}, 'small');
   }
+  // direction of the galactic centre (ecliptic lon 266.85, lat -5.54), drawn at the edge of the view
+  const gc = new THREE.Vector3(-0.05470, -0.99383, -0.09647).multiplyScalar(15);
+  addLabel('→ Galactic Centre', () => gc, '#ff9ecb', {title: 'Galactic Centre: Sagittarius A*', body: "Sagittarius A* (Sgr A*) is the supermassive black hole at the centre of the Milky Way, in the constellation Sagittarius. Its mass is about 4.3 million Suns and it lies about 26,000 light-years from us. Stars orbiting it have been tracked since 1992, and the Event Horizon Telescope imaged the glowing gas around it in 2022. The arrow shows only its direction: it is far too distant to draw to scale. Voyager 1 is heading about 41 degrees away from it and Voyager 2 about 48 degrees away, so neither is going toward the core. The probes travel with the Sun, which circles the galactic centre once in roughly 230 million years."}, 'small');
   // probe paths, markers and links to their target stars
   const P = {};
   for (const k of ['V1', 'V2']) {
